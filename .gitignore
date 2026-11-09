@@ -1,0 +1,24 @@
+/target/
+/.m2/
+/data/
+/.idea/
+*.iml
+/config/application.local.properties
+
+# Local credentials and development environment
+*.local.properties
+.env
+.env.*
+!.env.example
+/.codex/
+/.agents/
+/.aws/
+
+# Runtime databases, backups and logs
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.bak
+*.log

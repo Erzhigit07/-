@@ -1,0 +1,7 @@
+ALTER TABLE dbo.parts ADD category nvarchar(32) COLLATE Latin1_General_100_BIN2 NOT NULL
+    CONSTRAINT DF_parts_category DEFAULT N'OTHER' WITH VALUES;
+GO
+ALTER TABLE dbo.parts ADD CONSTRAINT CK_parts_category CHECK(category IN
+    (N'PROCESSOR',N'GRAPHICS_CARD',N'MOTHERBOARD',N'MEMORY',N'STORAGE',
+     N'POWER_SUPPLY',N'COOLING',N'CASE',N'SOUND_CARD',N'ACCESSORY',N'OTHER'));
+CREATE INDEX IX_parts_category ON dbo.parts(category);
